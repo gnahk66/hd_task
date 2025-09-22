@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goods Management - Login</title>
+    <link rel="stylesheet" href="/StyleSheets/Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h2>Goods Management</h2>
+        <p>Inventory management application for businesses</p>
+        <img src="/Images/warehouse-icon.png" alt="Warehouse Icon" class="header-image">
+    </header>
+
+    <div class="container">
+        <img src="/Images/building.jpg" alt="Industrial building" class="building-image">
+
+        <div id="loginSection">
+            <h2>Login</h2>
+            <form id="loginForm" method="post" action="/login">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p><a href="ChangePass.html">Forgot password?</a></p>
+            <p><a href="register.html">Register an account</a></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Goods Management. All rights reserved.</p>
+    </footer>
+</body>
+</html>

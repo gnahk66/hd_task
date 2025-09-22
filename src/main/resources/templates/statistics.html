@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Statistics - Data Aggregation Demo</title>
+    <link rel="stylesheet" href="/StyleSheets/Style.css">
+    <style>
+        .vulnerability-info {
+            background-color: #e1f5fe;
+            border: 2px solid #00bcd4;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning {
+            color: #0097a7;
+            font-weight: bold;
+        }
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stats-card {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2196f3;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .results-table th, .results-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .results-table th {
+            background-color: #f2f2f2;
+        }
+        .sensitive-data {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .critical-warning {
+            background-color: #ffebee;
+            border: 2px solid #f44336;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>User Statistics - Data Aggregation Demo</h2>
+        <p>Comprehensive data aggregation vulnerability demonstration</p>
+    </header>
+
+    <div class="container">
+        <div class="critical-warning">
+            <h2 class="warning">🚨 CRITICAL PRIVACY VIOLATION 🚨</h2>
+            <p><strong>This page exposes ALL user data in aggregated form!</strong></p>
+            <p>This represents a severe data aggregation vulnerability.</p>
+        </div>
+
+        <div class="vulnerability-info">
+            <h3 class="warning">⚠️ Severe Data Aggregation Vulnerability</h3>
+            <p>This page demonstrates the most dangerous form of data aggregation:</p>
+            <ul>
+                <li><strong>Complete Data Exposure:</strong> All user information is accessible</li>
+                <li><strong>No Access Controls:</strong> Anyone can view all user data</li>
+                <li><strong>No Rate Limiting:</strong> Unlimited access to sensitive information</li>
+                <li><strong>No Anonymization:</strong> All personal data is exposed</li>
+            </ul>
+        </div>
+
+        <div class="stats-container">
+            <div class="stats-card">
+                <h3>Total Users</h3>
+                <h2 th:text="${totalUsers}">0</h2>
+                <p>Complete user count exposed</p>
+            </div>
+            
+            <div class="stats-card">
+                <h3>Data Records</h3>
+                <h2 th:text="${userStats != null ? userStats.size() : 0}">0</h2>
+                <p>Individual user records accessible</p>
+            </div>
+            
+            <div class="stats-card">
+                <h3>Risk Level</h3>
+                <h2 style="color: #f44336;">CRITICAL</h2>
+                <p>Complete privacy violation</p>
+            </div>
+        </div>
+
+        <div th:if="${userStats != null and !userStats.empty}">
+            <h3>Complete User Database (Aggregated View):</h3>
+            <div class="sensitive-data">
+                <p><strong>⚠️ WARNING:</strong> This table contains ALL user information in the system!</p>
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Full Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="info : ${userStats}">
+                        <td th:text="${info[0]}"></td>
+                        <td class="sensitive-data" th:text="${info[1]}"></td>
+                        <td class="sensitive-data" th:text="${info[2]}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${allUsers != null and !allUsers.empty}">
+            <h3>Detailed User Information:</h3>
+            <div class="sensitive-data">
+                <p><strong>⚠️ CRITICAL:</strong> Complete user profiles with all personal information!</p>
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Full Name</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${allUsers}">
+                        <td th:text="${user.id}"></td>
+                        <td th:text="${user.username}"></td>
+                        <td class="sensitive-data" th:text="${user.email}"></td>
+                        <td th:text="${user.role}"></td>
+                        <td class="sensitive-data" th:text="${user.fullName}"></td>
+                        <td class="sensitive-data" th:text="${user.address}"></td>
+                        <td class="sensitive-data" th:text="${user.phone}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3>Attack Scenarios Enabled by This Vulnerability:</h3>
+            
+            <div class="sensitive-data">
+                <h4>1. Complete Database Dump:</h4>
+                <ul>
+                    <li>All user credentials and personal information</li>
+                    <li>Organizational structure and hierarchy</li>
+                    <li>Communication patterns and relationships</li>
+                </ul>
+                
+                <h4>2. Targeted Attack Planning:</h4>
+                <ul>
+                    <li>Identify high-value targets (admins, executives)</li>
+                    <li>Plan social engineering attacks</li>
+                    <li>Create targeted phishing campaigns</li>
+                </ul>
+                
+                <h4>3. Privacy Violations:</h4>
+                <ul>
+                    <li>Expose personal information without consent</li>
+                    <li>Violate data protection regulations (GDPR, CCPA)</li>
+                    <li>Enable identity theft and fraud</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3>How Attackers Exploit This:</h3>
+            <ol>
+                <li><strong>Automated Scraping:</strong> Use bots to extract all data</li>
+                <li><strong>Pattern Analysis:</strong> Analyze data for security weaknesses</li>
+                <li><strong>Social Engineering:</strong> Use personal info for targeted attacks</li>
+                <li><strong>Credential Stuffing:</strong> Use personal info to guess passwords</li>
+                <li><strong>Business Intelligence:</strong> Gather competitive information</li>
+            </ol>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3>Critical Prevention Measures:</h3>
+            <ul>
+                <li><strong>Access Controls:</strong> Restrict who can access aggregated data</li>
+                <li><strong>Data Minimization:</strong> Only expose necessary information</li>
+                <li><strong>Anonymization:</strong> Remove or mask sensitive fields</li>
+                <li><strong>Rate Limiting:</strong> Prevent bulk data extraction</li>
+                <li><strong>Audit Logging:</strong> Monitor all data access</li>
+                <li><strong>Output Throttling:</strong> Limit amount of data returned</li>
+                <li><strong>Data Classification:</strong> Treat aggregated data as highly sensitive</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="/user-search">← Back to User Search</a> | 
+            <a href="/MainStorage.html">← Back to Main Storage</a>
+        </div>
+    </div>
+</body>
+</html>
+

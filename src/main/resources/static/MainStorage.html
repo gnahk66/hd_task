@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Management</title>
+    <link rel="stylesheet" href="/StyleSheets/StyleSM.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Warehouse Management</h1>
+    </header>
+
+    <div class="container">
+        <h2>Import/Export Inventory</h2>
+        <form id="inventoryForm">
+            <div class="form-group">
+                <label for="productName">Product Name:</label>
+                <input type="text" id="productName" name="productName" required>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" name="quantity" required>
+            </div>
+            <button type="button" id="addProduct">Import</button>
+            <button type="button" id="exportProduct">Export</button>
+        </form>
+
+        <h2>Inventory List</h2>
+        <table id="inventoryTable">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- JS will populate -->
+            </tbody>
+        </table>
+
+        <div style="margin-top: 40px; padding: 20px; background-color: #f0f0f0; border-radius: 10px;">
+            <h2>🔒 Security Vulnerability Demonstrations</h2>
+            <p><strong>Admin Panel:</strong> Test various web application vulnerabilities</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 20px;">
+                
+                <div style="border: 2px solid #f44336; padding: 15px; border-radius: 5px; background-color: #ffebee;">
+                    <h3 style="color: #d32f2f;">⚠️ XSS Attacks</h3>
+                    <p><strong>Cross-Site Scripting</strong></p>
+                    <ul>
+                        <li><a href="/search">Product Search (XSS)</a></li>
+                        <li><a href="/comment">Add Comment (XSS)</a></li>
+                    </ul>
+                </div>
+
+                <div style="border: 2px solid #ff9800; padding: 15px; border-radius: 5px; background-color: #fff3e0;">
+                    <h3 style="color: #f57c00;">⚠️ SQL Injection</h3>
+                    <p><strong>Database Attacks</strong></p>
+                    <ul>
+                        <li><a href="/vulnerable-search">Vulnerable Search</a></li>
+                    </ul>
+                </div>
+
+                <div style="border: 2px solid #2196f3; padding: 15px; border-radius: 5px; background-color: #e3f2fd;">
+                    <h3 style="color: #1976d2;">⚠️ File Upload</h3>
+                    <p><strong>Unrestricted Upload</strong></p>
+                    <ul>
+                        <li><a href="/upload">File Upload</a></li>
+                    </ul>
+                </div>
+
+                <div style="border: 2px solid #9c27b0; padding: 15px; border-radius: 5px; background-color: #f3e5f5;">
+                    <h3 style="color: #7b1fa2;">⚠️ CSRF Attacks</h3>
+                    <p><strong>Cross-Site Request Forgery</strong></p>
+                    <ul>
+                        <li><a href="/transfer">Money Transfer</a></li>
+                        <li><a href="/delete-user">Delete User</a></li>
+                    </ul>
+                </div>
+
+                <div style="border: 2px solid #00bcd4; padding: 15px; border-radius: 5px; background-color: #e1f5fe;">
+                    <h3 style="color: #0097a7;">⚠️ Data Aggregation</h3>
+                    <p><strong>Privacy Violations</strong></p>
+                    <ul>
+                        <li><a href="/user-search">User Search</a></li>
+                        <li><a href="/statistics">User Statistics</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/JavaScripts/logic.js"></script>
+</body>
+</html>

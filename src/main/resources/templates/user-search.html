@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Search - Data Aggregation Vulnerability Demo</title>
+    <link rel="stylesheet" href="/StyleSheets/Style.css">
+    <style>
+        .vulnerability-info {
+            background-color: #e1f5fe;
+            border: 2px solid #00bcd4;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning {
+            color: #0097a7;
+            font-weight: bold;
+        }
+        .aggregation-info {
+            background-color: #fff8e1;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>User Search - Data Aggregation Vulnerability Demo</h2>
+        <p>This page demonstrates Data Aggregation (Inference) vulnerabilities</p>
+    </header>
+
+    <div class="container">
+        <div class="vulnerability-info">
+            <h3 class="warning">⚠️ Data Aggregation Vulnerability Demo</h3>
+            <p>This page contains a <strong>Data Aggregation (Inference)</strong> vulnerability.</p>
+            <p><strong>Vulnerability:</strong> Allows attackers to aggregate multiple pieces of information to infer sensitive data.</p>
+            <p><strong>Impact:</strong> Privacy violations, credential inference, unauthorized data access.</p>
+        </div>
+
+        <h2>Search Users (Vulnerable to Data Aggregation)</h2>
+        <form method="post" action="/user-search">
+            <div class="form-group">
+                <label for="searchType">Search Type:</label>
+                <select id="searchType" name="searchType" required>
+                    <option value="">Select search type</option>
+                    <option value="role">Search by Role</option>
+                    <option value="email">Search by Email Pattern</option>
+                    <option value="all">Get All User Basic Info</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="searchValue">Search Value:</label>
+                <input type="text" id="searchValue" name="searchValue" 
+                       placeholder="Enter search value (leave empty for 'all' option)">
+            </div>
+            
+            <button type="submit">Search Users</button>
+        </form>
+
+        <div class="aggregation-info">
+            <h3>How Data Aggregation Attacks Work:</h3>
+            <ol>
+                <li><strong>Individual Queries:</strong> Each query returns seemingly harmless data</li>
+                <li><strong>Pattern Recognition:</strong> Attackers combine multiple results</li>
+                <li><strong>Inference:</strong> Sensitive information is inferred from patterns</li>
+                <li><strong>Privacy Violation:</strong> More sensitive data is revealed than intended</li>
+            </ol>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>Sample Aggregation Attacks:</h3>
+            
+            <h4>1. Role-based Search:</h4>
+            <p>Search by role to understand organizational structure:</p>
+            <ul>
+                <li>Search: "ADMIN" → Get all admin users</li>
+                <li>Search: "USER" → Get all regular users</li>
+                <li>Result: Complete user hierarchy and permissions</li>
+            </ul>
+
+            <h4>2. Email Pattern Search:</h4>
+            <p>Search by email patterns to find related accounts:</p>
+            <ul>
+                <li>Search: "@company.com" → All company email addresses</li>
+                <li>Search: "admin" → All admin-related accounts</li>
+                <li>Result: Email structure and naming conventions</li>
+            </ul>
+
+            <h4>3. Complete User Database:</h4>
+            <p>Get all user basic information for comprehensive analysis:</p>
+            <ul>
+                <li>All usernames, emails, and full names</li>
+                <li>Pattern analysis for password guessing</li>
+                <li>Social engineering information gathering</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>Real-world Impact:</h3>
+            <ul>
+                <li><strong>Password Inference:</strong> Guess passwords from personal information</li>
+                <li><strong>Social Engineering:</strong> Use personal details for targeted attacks</li>
+                <li><strong>Privacy Violations:</strong> Expose personal information without consent</li>
+                <li><strong>Business Intelligence:</strong> Gather competitive information</li>
+                <li><strong>Targeted Attacks:</strong> Identify high-value targets</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>Prevention Strategies:</h3>
+            <ul>
+                <li><strong>Output Throttling:</strong> Limit amount of data returned</li>
+                <li><strong>Data Anonymization:</strong> Remove or mask sensitive fields</li>
+                <li><strong>Access Controls:</strong> Restrict who can access aggregated data</li>
+                <li><strong>Query Monitoring:</strong> Detect unusual access patterns</li>
+                <li><strong>Data Minimization:</strong> Only return necessary information</li>
+                <li><strong>Rate Limiting:</strong> Prevent bulk data extraction</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="/MainStorage.html">← Back to Main Storage</a> | 
+            <a href="/statistics">View Statistics (More Aggregation) →</a>
+        </div>
+    </div>
+</body>
+</html>
+

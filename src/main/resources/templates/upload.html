@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload - Vulnerability Demo</title>
+    <link rel="stylesheet" href="/StyleSheets/Style.css">
+    <style>
+        .vulnerability-info {
+            background-color: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning {
+            color: #1976d2;
+            font-weight: bold;
+        }
+        .payload-examples {
+            background-color: #f5f5f5;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .message {
+            background-color: #e8f5e8;
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>File Upload - Vulnerability Demo</h2>
+        <p>This page demonstrates Unrestricted File Upload vulnerabilities</p>
+    </header>
+
+    <div class="container">
+        <div class="vulnerability-info">
+            <h3 class="warning">⚠️ File Upload Vulnerability Demo</h3>
+            <p>This page contains an <strong>Unrestricted File Upload</strong> vulnerability.</p>
+            <p><strong>Vulnerabilities:</strong></p>
+            <ul>
+                <li>No file type validation</li>
+                <li>No file size limits</li>
+                <li>No path traversal protection</li>
+                <li>No malware scanning</li>
+            </ul>
+        </div>
+
+        <!-- Display flash messages -->
+        <div th:if="${message}" class="message" th:utext="${message}"></div>
+
+        <h2>Upload File (Vulnerable)</h2>
+        <form method="post" action="/upload" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="file">Select File:</label>
+                <input type="file" id="file" name="file" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" rows="3" 
+                         placeholder="Enter file description (try XSS payload)"></textarea>
+            </div>
+            
+            <button type="submit">Upload File</button>
+        </form>
+
+        <div style="margin-top: 20px;">
+            <h3>Dangerous File Types to Test:</h3>
+            <div class="payload-examples">
+                <div><strong>Executable files:</strong> .exe, .bat, .sh, .php, .jsp</div>
+                <div><strong>Script files:</strong> .js, .vbs, .ps1</div>
+                <div><strong>Web shells:</strong> webshell.php, shell.jsp</div>
+                <div><strong>Path traversal:</strong> ../../../etc/passwd</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>XSS in Description Field:</h3>
+            <div class="payload-examples">
+                <div>&lt;script&gt;alert('XSS in File Upload!')&lt;/script&gt;</div>
+                <div>&lt;img src=x onerror=alert('XSS')&gt;</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>Risks:</h3>
+            <ul>
+                <li><strong>Malware Upload:</strong> Attackers can upload malicious executables</li>
+                <li><strong>Web Shells:</strong> PHP/JSP files can create backdoors</li>
+                <li><strong>Path Traversal:</strong> Access to sensitive system files</li>
+                <li><strong>Storage Exhaustion:</strong> Large files can fill up disk space</li>
+                <li><strong>XSS:</strong> Malicious content in file descriptions</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>Prevention Measures:</h3>
+            <ul>
+                <li>Validate file types (whitelist approach)</li>
+                <li>Implement file size limits</li>
+                <li>Scan files for malware</li>
+                <li>Store files outside web root</li>
+                <li>Use random file names</li>
+                <li>Validate and sanitize all input fields</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="/MainStorage.html">← Back to Main Storage</a>
+        </div>
+    </div>
+</body>
+</html>

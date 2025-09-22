@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Search Results - Data Aggregation Demo</title>
+    <link rel="stylesheet" href="/StyleSheets/Style.css">
+    <style>
+        .vulnerability-info {
+            background-color: #e1f5fe;
+            border: 2px solid #00bcd4;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning {
+            color: #0097a7;
+            font-weight: bold;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .results-table th, .results-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .results-table th {
+            background-color: #f2f2f2;
+        }
+        .sensitive-data {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .aggregation-warning {
+            background-color: #fff3e0;
+            border: 2px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>User Search Results - Data Aggregation Demo</h2>
+        <p>Demonstrating privacy violations through data aggregation</p>
+    </header>
+
+    <div class="container">
+        <div class="vulnerability-info">
+            <h3 class="warning">⚠️ Data Aggregation Vulnerability Active</h3>
+            <p>Notice how multiple pieces of information can be combined to infer sensitive data:</p>
+        </div>
+
+        <div th:if="${searchType != null}">
+            <h3>Search Type: <span th:text="${searchType}"></span></h3>
+            <p>Search Value: <span th:text="${searchValue}"></span></p>
+        </div>
+
+        <div class="aggregation-warning">
+            <h3 class="warning">🚨 Privacy Violation Alert 🚨</h3>
+            <p><strong>This query exposes sensitive information that could be aggregated for malicious purposes:</strong></p>
+            <ul>
+                <li>Personal identification information</li>
+                <li>Organizational structure and roles</li>
+                <li>Communication patterns and relationships</li>
+                <li>Data that could be used for social engineering</li>
+            </ul>
+        </div>
+
+        <!-- Display full user objects -->
+        <div th:if="${users != null and !users.empty}">
+            <h3>User Details Found (<span th:text="${users.size()}"></span> users):</h3>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Full Name</th>
+                        <th>Address</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}"></td>
+                        <td th:text="${user.username}"></td>
+                        <td class="sensitive-data" th:text="${user.email}"></td>
+                        <td th:text="${user.role}"></td>
+                        <td class="sensitive-data" th:text="${user.fullName}"></td>
+                        <td class="sensitive-data" th:text="${user.address}"></td>
+                        <td class="sensitive-data" th:text="${user.phone}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Display basic info arrays -->
+        <div th:if="${basicInfo != null and !basicInfo.empty}">
+            <h3>User Basic Information Found (<span th:text="${basicInfo.size()}"></span> records):</h3>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Full Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="info : ${basicInfo}">
+                        <td th:text="${info[0]}"></td>
+                        <td class="sensitive-data" th:text="${info[1]}"></td>
+                        <td class="sensitive-data" th:text="${info[2]}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${(users == null or users.empty) and (basicInfo == null or basicInfo.empty)}">
+            <p>No users found matching your search criteria.</p>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>Aggregation Analysis:</h3>
+            <div class="sensitive-data">
+                <h4>Information That Can Be Inferred:</h4>
+                <ul>
+                    <li><strong>Organizational Structure:</strong> Roles and hierarchies</li>
+                    <li><strong>Email Patterns:</strong> Naming conventions and domains</li>
+                    <li><strong>Personal Information:</strong> Names, addresses, phone numbers</li>
+                    <li><strong>Account Relationships:</strong> Connections between users</li>
+                    <li><strong>Security Weaknesses:</strong> Patterns that could be exploited</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>Potential Attack Vectors:</h3>
+            <ul>
+                <li><strong>Password Guessing:</strong> Use personal information to guess passwords</li>
+                <li><strong>Phishing Attacks:</strong> Craft targeted phishing emails</li>
+                <li><strong>Social Engineering:</strong> Use personal details for manipulation</li>
+                <li><strong>Account Takeover:</strong> Identify high-value targets</li>
+                <li><strong>Privacy Violations:</strong> Expose personal information without consent</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="/user-search">← Try Another Search</a> | 
+            <a href="/statistics">View More Aggregated Data →</a> |
+            <a href="/MainStorage.html">← Back to Main Storage</a>
+        </div>
+    </div>
+</body>
+</html>
+

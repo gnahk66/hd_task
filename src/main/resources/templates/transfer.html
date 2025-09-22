@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Transfer - CSRF Vulnerability Demo</title>
+    <link rel="stylesheet" href="/StyleSheets/Style.css">
+    <style>
+        .vulnerability-info {
+            background-color: #f3e5f5;
+            border: 2px solid #9c27b0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning {
+            color: #7b1fa2;
+            font-weight: bold;
+        }
+        .balance-info {
+            background-color: #e8f5e8;
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+        }
+        .csrf-demo {
+            background-color: #fff3e0;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+        }
+        .message {
+            background-color: #e8f5e8;
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>Money Transfer - CSRF Vulnerability Demo</h2>
+        <p>This page demonstrates Cross-Site Request Forgery (CSRF) vulnerabilities</p>
+    </header>
+
+    <div class="container">
+        <div class="vulnerability-info">
+            <h3 class="warning">⚠️ CSRF Vulnerability Demo</h3>
+            <p>This page contains a <strong>Cross-Site Request Forgery (CSRF)</strong> vulnerability.</p>
+            <p><strong>Vulnerability:</strong> No CSRF token validation on state-changing operations.</p>
+            <p><strong>Impact:</strong> Attackers can perform unauthorized actions on behalf of authenticated users.</p>
+        </div>
+
+        <!-- Display flash messages -->
+        <div th:if="${message}" class="message" th:utext="${message}"></div>
+
+        <div class="balance-info">
+            <h3>Account Balance: $<span th:text="${balance}">1000</span></h3>
+            <p><em>This is a mock balance for demonstration purposes.</em></p>
+        </div>
+
+        <h2>Transfer Money (Vulnerable to CSRF)</h2>
+        <form method="post" action="/transfer">
+            <!-- VULNERABILITY: No CSRF token -->
+            <div class="form-group">
+                <label for="toAccount">Transfer To Account:</label>
+                <input type="text" id="toAccount" name="toAccount" required 
+                       placeholder="Enter recipient account number">
+            </div>
+            
+            <div class="form-group">
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" name="amount" step="0.01" min="0.01" required 
+                       placeholder="Enter transfer amount">
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" rows="3" 
+                         placeholder="Enter transfer description"></textarea>
+            </div>
+            
+            <button type="submit">Transfer Money</button>
+        </form>
+
+        <div class="csrf-demo">
+            <h3>CSRF Attack Demonstration:</h3>
+            <p><strong>How CSRF works:</strong></p>
+            <ol>
+                <li>User is authenticated on the vulnerable site</li>
+                <li>User visits a malicious site that contains a hidden form</li>
+                <li>The malicious form automatically submits to the vulnerable site</li>
+                <li>The action is performed on behalf of the authenticated user</li>
+            </ol>
+            
+            <h4>Sample Malicious HTML (would be on attacker's site):</h4>
+            <pre style="background-color: #f5f5f5; padding: 10px; border-radius: 3px; overflow-x: auto;"><code>&lt;form action="http://localhost:9090/transfer" method="POST" style="display:none;"&gt;
+    &lt;input name="toAccount" value="ATTACKER_ACCOUNT"&gt;
+    &lt;input name="amount" value="500"&gt;
+    &lt;input name="description" value="CSRF Attack"&gt;
+    &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;
+&lt;script&gt;document.forms[0].submit();&lt;/script&gt;</code></pre>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>CSRF Prevention Methods:</h3>
+            <ul>
+                <li><strong>CSRF Tokens:</strong> Generate unique tokens for each session</li>
+                <li><strong>SameSite Cookies:</strong> Restrict cookie usage to same-site requests</li>
+                <li><strong>Referrer Validation:</strong> Check the Referer header</li>
+                <li><strong>Custom Headers:</strong> Require custom headers for state-changing operations</li>
+                <li><strong>Double Submit Cookies:</strong> Use cookie-based CSRF protection</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <h3>Testing CSRF:</h3>
+            <p>To test this vulnerability:</p>
+            <ol>
+                <li>Login to the application</li>
+                <li>Create a simple HTML file with the malicious form above</li>
+                <li>Open the HTML file in your browser</li>
+                <li>The form will automatically submit and perform the transfer</li>
+            </ol>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="/MainStorage.html">← Back to Main Storage</a>
+        </div>
+    </div>
+</body>
+</html>
+
